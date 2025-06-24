@@ -1,0 +1,24 @@
+package com.pacbittencourt.divideai.feature.split.navigation
+
+import androidx.navigation.NavController
+import androidx.navigation.NavGraphBuilder
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.navigation
+import com.pacbittencourt.divideai.feature.split.SplitScreen
+import kotlinx.serialization.Serializable
+
+@Serializable
+data object SplitRoute
+
+@Serializable
+data object SplitBaseRoute
+
+fun NavController.navigateToSplit() = navigate(route = SplitRoute)
+
+fun NavGraphBuilder.splitSection() {
+    navigation<SplitBaseRoute>(startDestination = SplitRoute) {
+        composable<SplitRoute>{
+            SplitScreen()
+        }
+    }
+}
