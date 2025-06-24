@@ -30,7 +30,11 @@ kotlin {
 
     sourceSets {
         commonMain.dependencies {
+            implementation(projects.feature.people)
+
             implementation(compose.material3)
+            implementation(compose.components.resources)
+            implementation(compose.materialIconsExtended)
             implementation(libs.androidx.navigation)
             implementation(libs.kotlinx.serialization.json)
         }

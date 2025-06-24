@@ -1,0 +1,24 @@
+package com.pacbittencourt.divideai.people.navigation
+
+import androidx.navigation.NavController
+import androidx.navigation.NavGraphBuilder
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.navigation
+import com.pacbittencourt.divideai.people.PeopleScreen
+import kotlinx.serialization.Serializable
+
+@Serializable
+data object PeopleRoute
+
+@Serializable
+data object PeopleBaseRoute
+
+fun NavController.navigateToPeople() = navigate(route = PeopleRoute)
+
+fun NavGraphBuilder.peopleSection() {
+    navigation<PeopleBaseRoute>(startDestination = PeopleRoute) {
+        composable<PeopleRoute>{
+            PeopleScreen({})
+        }
+    }
+}
