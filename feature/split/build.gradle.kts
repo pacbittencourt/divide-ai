@@ -30,6 +30,7 @@ kotlin {
 
     sourceSets {
         commonMain.dependencies {
+            implementation(projects.feature.details)
             implementation(projects.feature.people)
 
             implementation(compose.material3)

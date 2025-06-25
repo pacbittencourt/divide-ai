@@ -1,3 +1,4 @@
 <resources>
     <string name="menu_people">People</string>
+    <string name="menu_details">Details</string>
 </resources>

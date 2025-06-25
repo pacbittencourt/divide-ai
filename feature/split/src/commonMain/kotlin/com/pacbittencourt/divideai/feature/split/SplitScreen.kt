@@ -7,13 +7,25 @@ import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
+import androidx.navigation.NavController
+import androidx.navigation.NavDestination
+import androidx.navigation.NavDestination.Companion.hasRoute
+import androidx.navigation.NavDestination.Companion.hierarchy
+import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
-import com.pacbittencourt.divideai.feature.split.navigation.SplitDestinations
-import com.pacbittencourt.divideai.people.navigation.PeopleBaseRoute
+import androidx.navigation.navOptions
+import com.pacbittencourt.divideai.feature.details.navigation.DetailsBaseRoute
+import com.pacbittencourt.divideai.feature.details.navigation.detailsSection
+import com.pacbittencourt.divideai.feature.details.navigation.navigateToDetails
+import com.pacbittencourt.divideai.feature.split.navigation.SplitDestination
+import com.pacbittencourt.divideai.people.navigation.navigateToPeople
 import com.pacbittencourt.divideai.people.navigation.peopleSection
 import org.jetbrains.compose.resources.stringResource
+import kotlin.reflect.KClass
 
 @Composable
 fun SplitScreen() {
@@ -23,13 +35,16 @@ fun SplitScreen() {
 @Composable
 internal fun Content() {
     val navController = rememberNavController()
+    val navBackStackEntry by navController.currentBackStackEntryAsState()
+    val currentDestination = navBackStackEntry?.destination
     Scaffold(
         bottomBar = {
             NavigationBar {
-                SplitDestinations.entries.forEach {
+                SplitDestination.entries.forEach {
+                    val selected = currentDestination.isRouteInHierarchy(it.baseRoute)
                     NavigationBarItem(
-                        selected = false,
-                        onClick = {},
+                        selected = selected,
+                        onClick = { navigateToBottomDestination(navController, it) },
                         icon = {
                             Icon(
                                 imageVector = it.unselectedIcon,
@@ -45,9 +60,36 @@ internal fun Content() {
         NavHost(
             modifier = Modifier.padding(padding),
             navController = navController,
-            startDestination = PeopleBaseRoute
+            startDestination = DetailsBaseRoute
         ) {
+            detailsSection()
             peopleSection()
         }
     }
+}
+
+private fun NavDestination?.isRouteInHierarchy(route: KClass<*>): Boolean {
+    return this?.hierarchy?.any { it.hasRoute(route) } == true
+}
+
+fun navigateToBottomDestination(navController: NavController, destination: SplitDestination) {
+    val topLevelNavOptions = navOptions {
+        // Pop up to the start destination of the graph to
+        // avoid building up a large stack of destinations
+        // on the back stack as users select items
+        popUpTo(navController.graph.findStartDestination().id) {
+            saveState = true
+        }
+        // Avoid multiple copies of the same destination when
+        // reselect the same item
+        launchSingleTop = true
+        // Restore state when reselect a previously selected item
+        restoreState = true
+    }
+
+    when (destination) {
+        SplitDestination.DETAILS -> navController.navigateToDetails(topLevelNavOptions)
+        SplitDestination.PEOPLE -> navController.navigateToPeople(topLevelNavOptions)
+    }
+
 }
