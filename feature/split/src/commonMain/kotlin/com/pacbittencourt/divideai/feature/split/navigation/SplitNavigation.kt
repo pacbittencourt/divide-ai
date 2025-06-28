@@ -17,7 +17,7 @@ fun NavController.navigateToSplit() = navigate(route = SplitRoute)
 
 fun NavGraphBuilder.splitSection() {
     navigation<SplitBaseRoute>(startDestination = SplitRoute) {
-        composable<SplitRoute>{
+        composable<SplitRoute> {
             SplitScreen()
         }
     }

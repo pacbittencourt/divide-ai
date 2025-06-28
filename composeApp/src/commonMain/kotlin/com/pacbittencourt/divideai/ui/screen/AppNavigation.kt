@@ -14,7 +14,7 @@ fun AppNavigation() {
     val navController: NavHostController = rememberNavController()
     NavHost(
         navController = navController,
-        startDestination = SplitListBaseRoute
+        startDestination = SplitListBaseRoute,
     ) {
         splitListSection(navController::navigateToSplit)
         splitSection()

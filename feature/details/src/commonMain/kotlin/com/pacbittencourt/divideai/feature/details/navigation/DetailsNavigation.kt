@@ -14,8 +14,7 @@ data object DetailsRoute
 @Serializable
 data object DetailsBaseRoute
 
-fun NavController.navigateToDetails(navOptions: NavOptions) =
-    navigate(route = DetailsRoute, navOptions)
+fun NavController.navigateToDetails(navOptions: NavOptions) = navigate(route = DetailsRoute, navOptions)
 
 fun NavGraphBuilder.detailsSection() {
     navigation<DetailsBaseRoute>(startDestination = DetailsRoute) {

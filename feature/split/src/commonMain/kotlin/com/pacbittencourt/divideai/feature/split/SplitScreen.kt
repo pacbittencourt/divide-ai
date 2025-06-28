@@ -51,16 +51,16 @@ internal fun Content() {
                                 contentDescription = null,
                             )
                         },
-                        label = { Text(text = stringResource(it.iconText)) }
+                        label = { Text(text = stringResource(it.iconText)) },
                     )
                 }
             }
-        }
+        },
     ) { padding ->
         NavHost(
             modifier = Modifier.padding(padding),
             navController = navController,
-            startDestination = DetailsBaseRoute
+            startDestination = DetailsBaseRoute,
         ) {
             detailsSection()
             peopleSection()
@@ -72,24 +72,27 @@ private fun NavDestination?.isRouteInHierarchy(route: KClass<*>): Boolean {
     return this?.hierarchy?.any { it.hasRoute(route) } == true
 }
 
-fun navigateToBottomDestination(navController: NavController, destination: SplitDestination) {
-    val topLevelNavOptions = navOptions {
-        // Pop up to the start destination of the graph to
-        // avoid building up a large stack of destinations
-        // on the back stack as users select items
-        popUpTo(navController.graph.findStartDestination().id) {
-            saveState = true
+fun navigateToBottomDestination(
+    navController: NavController,
+    destination: SplitDestination,
+) {
+    val topLevelNavOptions =
+        navOptions {
+            // Pop up to the start destination of the graph to
+            // avoid building up a large stack of destinations
+            // on the back stack as users select items
+            popUpTo(navController.graph.findStartDestination().id) {
+                saveState = true
+            }
+            // Avoid multiple copies of the same destination when
+            // reselect the same item
+            launchSingleTop = true
+            // Restore state when reselect a previously selected item
+            restoreState = true
         }
-        // Avoid multiple copies of the same destination when
-        // reselect the same item
-        launchSingleTop = true
-        // Restore state when reselect a previously selected item
-        restoreState = true
-    }
 
     when (destination) {
         SplitDestination.DETAILS -> navController.navigateToDetails(topLevelNavOptions)
         SplitDestination.PEOPLE -> navController.navigateToPeople(topLevelNavOptions)
     }
-
 }

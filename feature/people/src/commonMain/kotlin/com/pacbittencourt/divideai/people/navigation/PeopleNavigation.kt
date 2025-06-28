@@ -14,8 +14,7 @@ data object PeopleRoute
 @Serializable
 data object PeopleBaseRoute
 
-fun NavController.navigateToPeople(navOptions: NavOptions) =
-    navigate(route = PeopleRoute, navOptions)
+fun NavController.navigateToPeople(navOptions: NavOptions) = navigate(route = PeopleRoute, navOptions)
 
 fun NavGraphBuilder.peopleSection() {
     navigation<PeopleBaseRoute>(startDestination = PeopleRoute) {

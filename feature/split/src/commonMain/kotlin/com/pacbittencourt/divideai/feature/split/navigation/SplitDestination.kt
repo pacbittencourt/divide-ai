@@ -28,13 +28,13 @@ enum class SplitDestination(
         unselectedIcon = Icons.Outlined.Receipt,
         iconText = Res.string.menu_details,
         route = DetailsRoute::class,
-        baseRoute = DetailsBaseRoute::class
+        baseRoute = DetailsBaseRoute::class,
     ),
     PEOPLE(
         selectedIcon = Icons.Rounded.People,
         unselectedIcon = Icons.Outlined.People,
         iconText = Res.string.menu_people,
         route = PeopleRoute::class,
-        baseRoute = PeopleBaseRoute::class
-    )
+        baseRoute = PeopleBaseRoute::class,
+    ),
 }

@@ -7,6 +7,7 @@ plugins {
     alias(libs.plugins.composeMultiplatform)
     alias(libs.plugins.composeCompiler)
     alias(libs.plugins.kotlinSerialization)
+    alias(libs.plugins.ktlint)
 }
 
 kotlin {
@@ -20,7 +21,7 @@ kotlin {
     listOf(
         iosX64(),
         iosArm64(),
-        iosSimulatorArm64()
+        iosSimulatorArm64(),
     ).forEach { iosTarget ->
         iosTarget.binaries.framework {
             baseName = "FeatureSplitList"
@@ -32,6 +33,7 @@ kotlin {
         commonMain.dependencies {
             implementation(compose.material3)
             implementation(compose.components.resources)
+            implementation(compose.components.uiToolingPreview)
             implementation(compose.materialIconsExtended)
             implementation(libs.androidx.navigation)
             implementation(libs.kotlinx.serialization.json)
@@ -42,4 +44,8 @@ kotlin {
 android {
     namespace = "com.pacbittencourt.divideai.feature.splitlist"
     compileSdk = libs.versions.android.compileSdk.get().toInt()
+}
+
+dependencies {
+    debugImplementation(compose.uiTooling)
 }

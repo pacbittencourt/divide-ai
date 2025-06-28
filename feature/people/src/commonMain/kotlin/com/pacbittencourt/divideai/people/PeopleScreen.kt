@@ -29,19 +29,18 @@ internal fun Content(onNewPersonClick: () -> Unit = {}) {
     Scaffold {
         Column(
             modifier = Modifier.fillMaxSize(),
-            horizontalAlignment = Alignment.CenterHorizontally
+            horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             Column(modifier = Modifier.weight(1f).fillMaxWidth()) {
-
             }
             Button(
                 modifier = Modifier.padding(8.dp),
                 shape = ShapeDefaults.Small,
-                onClick = onNewPersonClick
+                onClick = onNewPersonClick,
             ) {
                 Icon(
                     imageVector = Icons.Default.Add,
-                    contentDescription = null
+                    contentDescription = null,
                 )
                 Text(
                     modifier = Modifier.padding(start = 8.dp),

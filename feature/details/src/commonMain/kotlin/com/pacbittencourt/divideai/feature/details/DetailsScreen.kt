@@ -29,18 +29,18 @@ fun DetailsScreen() {
 internal fun Content() {
     Scaffold {
         OutlinedCard(
-            modifier = Modifier.padding(16.dp).fillMaxWidth()
+            modifier = Modifier.padding(16.dp).fillMaxWidth(),
         ) {
             Column(modifier = Modifier.padding(16.dp)) {
                 Row(
                     modifier = Modifier.fillMaxWidth().padding(bottom = 8.dp),
-                    verticalAlignment = Alignment.CenterVertically
+                    verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Text(
                         modifier = Modifier.weight(1f),
                         text = "Pizza de sábado",
                         fontSize = 24.sp,
-                        fontWeight = FontWeight.Bold
+                        fontWeight = FontWeight.Bold,
                     )
                     IconButton(onClick = {}) {
                         Icon(imageVector = Icons.Rounded.Edit, contentDescription = null)
@@ -62,7 +62,6 @@ internal fun Content() {
                     text = "R$100,00 por pessoa",
                     fontSize = 20.sp,
                 )
-
             }
         }
     }

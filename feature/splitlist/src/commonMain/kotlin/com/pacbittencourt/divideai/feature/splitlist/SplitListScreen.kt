@@ -5,6 +5,8 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material3.Button
@@ -20,6 +22,51 @@ import divideai.feature.splitlist.generated.resources.Res
 import divideai.feature.splitlist.generated.resources.bt_new_split
 import org.jetbrains.compose.resources.stringResource
 
+private val splitList =
+    listOf(
+        SplitItemUi(
+            name = "Social",
+            amount = "R$120,00",
+            peopleNumber = 4,
+            amountPerPerson = "R$30,00",
+            date = "22/05/2025",
+        ),
+        SplitItemUi(
+            name = "Aniversário",
+            amount = "R$200,00",
+            peopleNumber = 5,
+            amountPerPerson = "R$40,00",
+            date = "20/05/2025",
+        ),
+        SplitItemUi(
+            name = "Churrasco",
+            amount = "R$200,00",
+            peopleNumber = 5,
+            amountPerPerson = "R$40,00",
+            date = "05/05/2025",
+        ),
+        SplitItemUi(
+            name = "Bar",
+            amount = "R$300,00",
+            peopleNumber = 6,
+            amountPerPerson = "R$50,00",
+            date = "03/05/2025",
+        ),
+        SplitItemUi(
+            name = "Restaurante",
+            amount = "R$150,00",
+            peopleNumber = 3,
+            amountPerPerson = "R$50,00",
+            date = "02/04/2025",
+        ),
+        SplitItemUi(
+            name = "Churrasco Firma",
+            amount = "R$500,00",
+            peopleNumber = 6,
+            amountPerPerson = "R$83,33",
+            date = "01/04/2025",
+        ),
+    )
 
 @Composable
 fun SplitListScreen(onNewSplitClick: () -> Unit) {
@@ -30,25 +77,28 @@ fun SplitListScreen(onNewSplitClick: () -> Unit) {
 internal fun Content(onNewSplitClick: () -> Unit = {}) {
     Scaffold {
         Column(
-            modifier = Modifier.fillMaxSize().padding(it)
-                .padding(horizontal = 16.dp, vertical = 8.dp)
+            modifier =
+                Modifier.fillMaxSize().padding(it)
+                    .padding(horizontal = 16.dp, vertical = 8.dp),
         ) {
-            Column(modifier = Modifier.weight(1f).fillMaxWidth()) {
-
+            LazyColumn(modifier = Modifier.weight(1f).fillMaxWidth()) {
+                items(items = splitList) { split ->
+                    SplitItem(split)
+                }
             }
             Button(
-                modifier = Modifier.fillMaxWidth().height(64.dp),
+                modifier = Modifier.fillMaxWidth().height(64.dp).padding(top = 8.dp),
                 shape = ShapeDefaults.Small,
-                onClick = onNewSplitClick
+                onClick = onNewSplitClick,
             ) {
                 Icon(
                     imageVector = Icons.Default.Add,
-                    contentDescription = null
+                    contentDescription = null,
                 )
                 Text(
                     modifier = Modifier.padding(start = 8.dp),
                     text = stringResource(Res.string.bt_new_split),
-                    fontSize = 20.sp
+                    fontSize = 20.sp,
                 )
             }
         }
