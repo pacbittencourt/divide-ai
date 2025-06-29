@@ -45,5 +45,8 @@ kotlin {
 
 android {
     namespace = "com.pacbittencourt.divideai.feature.split"
-    compileSdk = libs.versions.android.compileSdk.get().toInt()
+    compileSdk =
+        libs.versions.android.compileSdk
+            .get()
+            .toInt()
 }

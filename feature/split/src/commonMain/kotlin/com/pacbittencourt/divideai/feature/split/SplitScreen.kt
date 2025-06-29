@@ -68,9 +68,8 @@ internal fun Content() {
     }
 }
 
-private fun NavDestination?.isRouteInHierarchy(route: KClass<*>): Boolean {
-    return this?.hierarchy?.any { it.hasRoute(route) } == true
-}
+private fun NavDestination?.isRouteInHierarchy(route: KClass<*>): Boolean =
+    this?.hierarchy?.any { it.hasRoute(route) } == true
 
 fun navigateToBottomDestination(
     navController: NavController,

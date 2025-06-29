@@ -20,11 +20,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import org.jetbrains.compose.ui.tooling.preview.Preview
 
 @Composable
-@Preview
-fun SplitItem(splitItemUi: SplitItemUi = splitItem) {
+fun SplitItem(splitItemUi: SplitItemUi) {
     OutlinedCard(
         modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp),
         onClick = {},
@@ -60,12 +58,3 @@ fun SplitItem(splitItemUi: SplitItemUi = splitItem) {
         }
     }
 }
-
-val splitItem =
-    SplitItemUi(
-        name = "Churrasco",
-        amount = "R$200,00",
-        peopleNumber = 5,
-        amountPerPerson = "R$40,00",
-        date = "05/04/2025",
-    )

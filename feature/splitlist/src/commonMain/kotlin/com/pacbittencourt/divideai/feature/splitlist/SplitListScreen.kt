@@ -78,7 +78,9 @@ internal fun Content(onNewSplitClick: () -> Unit = {}) {
     Scaffold {
         Column(
             modifier =
-                Modifier.fillMaxSize().padding(it)
+                Modifier
+                    .fillMaxSize()
+                    .padding(it)
                     .padding(horizontal = 16.dp, vertical = 8.dp),
         ) {
             LazyColumn(modifier = Modifier.weight(1f).fillMaxWidth()) {

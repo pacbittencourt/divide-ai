@@ -42,5 +42,8 @@ kotlin {
 
 android {
     namespace = "com.pacbittencourt.divideai.feature.people"
-    compileSdk = libs.versions.android.compileSdk.get().toInt()
+    compileSdk =
+        libs.versions.android.compileSdk
+            .get()
+            .toInt()
 }

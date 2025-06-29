@@ -4,11 +4,12 @@ android-compileSdk = "36"
 android-minSdk = "24"
 android-targetSdk = "36"
 androidx-activity = "1.10.1"
-androidx-lifecycle = "2.9.0"
+androidx-lifecycle = "2.9.1"
 composeMultiplatform = "1.8.2"
 kotlin = "2.1.21"
 kotlinxSerializationJson = "1.8.1"
 ktlint = "12.3.0"
+ktlintRulesetStandard = "1.6.0"
 navigation-compose = "2.9.0-beta03"
 
 [libraries]
@@ -18,6 +19,8 @@ androidx-lifecycle-runtimeCompose = { module = "org.jetbrains.androidx.lifecycle
 androidx-navigation = { group = "org.jetbrains.androidx.navigation", name = "navigation-compose", version.ref = "navigation-compose" }
 kotlin-test = { module = "org.jetbrains.kotlin:kotlin-test", version.ref = "kotlin" }
 kotlinx-serialization-json = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json", version.ref = "kotlinxSerializationJson" }
+ktlint-rule-engine = { module = "com.pinterest.ktlint:ktlint-rule-engine", version.ref = "ktlintRulesetStandard" }
+ktlint-ruleset-standard = { module = "com.pinterest.ktlint:ktlint-ruleset-standard", version.ref = "ktlintRulesetStandard" }
 
 [plugins]
 androidApplication = { id = "com.android.application", version.ref = "agp" }

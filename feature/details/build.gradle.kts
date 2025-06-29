@@ -43,7 +43,10 @@ kotlin {
 
 android {
     namespace = "com.pacbittencourt.divideai.feature.details"
-    compileSdk = libs.versions.android.compileSdk.get().toInt()
+    compileSdk =
+        libs.versions.android.compileSdk
+            .get()
+            .toInt()
 }
 
 dependencies {

@@ -37,5 +37,8 @@ kotlin {
 
 android {
     namespace = "com.pacbittencourt.divideai.core.ui"
-    compileSdk = libs.versions.android.compileSdk.get().toInt()
+    compileSdk =
+        libs.versions.android.compileSdk
+            .get()
+            .toInt()
 }
