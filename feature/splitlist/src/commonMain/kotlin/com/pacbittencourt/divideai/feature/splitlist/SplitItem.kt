@@ -42,7 +42,12 @@ fun SplitItem(splitItemUi: SplitItemUi) {
                 )
                 Text(text = "Total: ${splitItemUi.amount}")
                 Text(text = "Pessoas: ${splitItemUi.peopleNumber}")
-                Text(text = "Por pessoa: ${splitItemUi.amountPerPerson}")
+                if (splitItemUi.splitType == 0) {
+                    Text(text = "Divisão simples")
+                    Text(text = "Por pessoa: ${splitItemUi.amountPerPerson}")
+                } else {
+                    Text(text = "Divisão proporcional")
+                }
             }
             Column(
                 modifier = Modifier.fillMaxHeight().padding(horizontal = 16.dp),

@@ -6,4 +6,5 @@ data class SplitItemUi(
     val peopleNumber: Int,
     val amountPerPerson: String,
     val date: String,
+    val splitType: Int,
 )

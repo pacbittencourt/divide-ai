@@ -30,6 +30,7 @@ private val splitList =
             peopleNumber = 4,
             amountPerPerson = "R$30,00",
             date = "22/05/2025",
+            splitType = 0,
         ),
         SplitItemUi(
             name = "Aniversário",
@@ -37,6 +38,7 @@ private val splitList =
             peopleNumber = 5,
             amountPerPerson = "R$40,00",
             date = "20/05/2025",
+            splitType = 0,
         ),
         SplitItemUi(
             name = "Churrasco",
@@ -44,6 +46,7 @@ private val splitList =
             peopleNumber = 5,
             amountPerPerson = "R$40,00",
             date = "05/05/2025",
+            splitType = 1,
         ),
         SplitItemUi(
             name = "Bar",
@@ -51,6 +54,7 @@ private val splitList =
             peopleNumber = 6,
             amountPerPerson = "R$50,00",
             date = "03/05/2025",
+            splitType = 0,
         ),
         SplitItemUi(
             name = "Restaurante",
@@ -58,6 +62,7 @@ private val splitList =
             peopleNumber = 3,
             amountPerPerson = "R$50,00",
             date = "02/04/2025",
+            splitType = 1,
         ),
         SplitItemUi(
             name = "Churrasco Firma",
@@ -65,6 +70,7 @@ private val splitList =
             peopleNumber = 6,
             amountPerPerson = "R$83,33",
             date = "01/04/2025",
+            splitType = 0,
         ),
     )
 
