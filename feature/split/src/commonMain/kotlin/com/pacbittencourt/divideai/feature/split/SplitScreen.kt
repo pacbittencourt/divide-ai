@@ -18,12 +18,14 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navOptions
+import br.com.pacbittencourt.divideai.feature.items.navigation.itemsSection
+import br.com.pacbittencourt.divideai.feature.items.navigation.navigateToItems
 import com.pacbittencourt.divideai.feature.details.navigation.DetailsBaseRoute
 import com.pacbittencourt.divideai.feature.details.navigation.detailsSection
 import com.pacbittencourt.divideai.feature.details.navigation.navigateToDetails
+import com.pacbittencourt.divideai.feature.people.navigation.navigateToPeople
+import com.pacbittencourt.divideai.feature.people.navigation.peopleSection
 import com.pacbittencourt.divideai.feature.split.navigation.SplitDestination
-import com.pacbittencourt.divideai.people.navigation.navigateToPeople
-import com.pacbittencourt.divideai.people.navigation.peopleSection
 import org.jetbrains.compose.resources.stringResource
 import kotlin.reflect.KClass
 
@@ -64,6 +66,7 @@ internal fun Content() {
         ) {
             detailsSection()
             peopleSection()
+            itemsSection()
         }
     }
 }
@@ -93,5 +96,6 @@ fun navigateToBottomDestination(
     when (destination) {
         SplitDestination.DETAILS -> navController.navigateToDetails(topLevelNavOptions)
         SplitDestination.PEOPLE -> navController.navigateToPeople(topLevelNavOptions)
+        SplitDestination.ITEMS -> navController.navigateToItems(topLevelNavOptions)
     }
 }

@@ -30,6 +30,7 @@ dependencyResolutionManagement {
 
 include(":composeApp")
 include(":core:ui")
+include(":feature:login")
 include(":feature:split")
 include(":feature:splitlist")
 include(":feature:people")

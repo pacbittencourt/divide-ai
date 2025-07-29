@@ -1,4 +1,4 @@
-package com.pacbittencourt.divideai.people
+package br.com.pacbittencourt.divideai.feature.items
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
@@ -15,17 +15,14 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import divideai.feature.people.generated.resources.Res
-import divideai.feature.people.generated.resources.bt_add_people
-import org.jetbrains.compose.resources.stringResource
 
 @Composable
-fun PeopleScreen(onNewPersonClick: () -> Unit) {
-    Content(onNewPersonClick)
+fun ItemsScreen(modifier: Modifier = Modifier) {
+    Content()
 }
 
 @Composable
-internal fun Content(onNewPersonClick: () -> Unit = {}) {
+private fun Content() {
     Scaffold {
         Column(
             modifier = Modifier.fillMaxSize(),
@@ -36,7 +33,7 @@ internal fun Content(onNewPersonClick: () -> Unit = {}) {
             Button(
                 modifier = Modifier.padding(8.dp),
                 shape = ShapeDefaults.Small,
-                onClick = onNewPersonClick,
+                onClick = {},
             ) {
                 Icon(
                     imageVector = Icons.Default.Add,
@@ -44,7 +41,7 @@ internal fun Content(onNewPersonClick: () -> Unit = {}) {
                 )
                 Text(
                     modifier = Modifier.padding(start = 8.dp),
-                    text = stringResource(Res.string.bt_add_people),
+                    text = "Adicionar Item",
                 )
             }
         }
