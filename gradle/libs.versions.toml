@@ -6,6 +6,7 @@ android-targetSdk = "36"
 androidx-activity = "1.10.1"
 androidx-lifecycle = "2.9.1"
 composeMultiplatform = "1.8.2"
+koin = "4.1.0"
 kotlin = "2.1.21"
 kotlinxSerializationJson = "1.8.1"
 ktlint = "12.3.0"
@@ -17,6 +18,12 @@ androidx-activity-compose = { module = "androidx.activity:activity-compose", ver
 androidx-lifecycle-viewmodel = { module = "org.jetbrains.androidx.lifecycle:lifecycle-viewmodel", version.ref = "androidx-lifecycle" }
 androidx-lifecycle-runtimeCompose = { module = "org.jetbrains.androidx.lifecycle:lifecycle-runtime-compose", version.ref = "androidx-lifecycle" }
 androidx-navigation = { group = "org.jetbrains.androidx.navigation", name = "navigation-compose", version.ref = "navigation-compose" }
+koin-android = { module = "io.insert-koin:koin-android", version.ref = "koin" }
+koin-androidx-compose = { module = "io.insert-koin:koin-androidx-compose", version.ref = "koin" }
+koin-core = { module = "io.insert-koin:koin-core", version.ref = "koin" }
+koin-compose = {module="io.insert-koin:koin-compose", version.ref = "koin"}
+koin-compose-viewmodel = {module="io.insert-koin:koin-compose-viewmodel", version.ref = "koin"}
+koin-compose-viewmodel-navigation = {module="io.insert-koin:koin-compose-viewmodel-navigation", version.ref = "koin"}
 kotlin-test = { module = "org.jetbrains.kotlin:kotlin-test", version.ref = "kotlin" }
 kotlinx-serialization-json = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json", version.ref = "kotlinxSerializationJson" }
 ktlint-rule-engine = { module = "com.pinterest.ktlint:ktlint-rule-engine", version.ref = "ktlintRulesetStandard" }

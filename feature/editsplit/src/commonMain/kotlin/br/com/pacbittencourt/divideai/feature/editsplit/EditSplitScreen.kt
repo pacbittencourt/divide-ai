@@ -16,78 +16,85 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import org.jetbrains.compose.ui.tooling.preview.Preview
+import org.koin.compose.viewmodel.koinViewModel
 
 @Composable
-fun EditSplitScreen() {
-    Content()
+fun EditSplitScreen(viewModel: EditSplitViewModel = koinViewModel()) {
+    val state by viewModel.state.collectAsStateWithLifecycle()
+    Content(state = state, onAction = { viewModel.setAction(it) })
 }
 
 @Preview
 @Composable
-fun Content() {
+fun Content(state: EditSplitUiState, onAction: (EditSplitAction) -> Unit) {
     Scaffold {
-        var title by remember { mutableStateOf("") }
         val (selectedOption, onOptionSelected) = remember { mutableStateOf("Simples") }
         val options = listOf("Simples", "Proporcional por Item", "Item por pessoa")
-        Column(
-            modifier = Modifier.padding(it),
-            horizontalAlignment = Alignment.Companion.CenterHorizontally
-        ) {
-            Column(
-                modifier = Modifier.padding(horizontal = 8.dp, vertical = 16.dp).fillMaxWidth()
-            ) {
-                OutlinedTextField(
-                    modifier = Modifier.fillMaxWidth().padding(8.dp).padding(bottom = 16.dp),
-                    value = title,
-                    onValueChange = { title = it },
-                    label = { Text(text = "Título") })
-                OutlinedTextField(
-                    modifier = Modifier.fillMaxWidth().padding(8.dp).padding(bottom = 16.dp),
-                    value = "",
-                    onValueChange = { },
-                    label = { Text(text = "Data") })
-                Text(
-                    modifier = Modifier.padding(start = 16.dp),
-                    text = "Tipo de divisão",
-                    style = MaterialTheme.typography.headlineSmall
-                )
-                options.forEach { text ->
-                    Row(
-                        Modifier
-                            .fillMaxWidth()
-                            .selectable(
-                                selected = (text == selectedOption),
-                                onClick = { onOptionSelected(text) },
-                                role = Role.RadioButton
-                            )
-                            .padding(16.dp),
+        when(state) {
+            EditSplitUiState.Loading -> TODO()
+            is EditSplitUiState.Split -> {
+                Column(
+                    modifier = Modifier.padding(it),
+                    horizontalAlignment = Alignment.Companion.CenterHorizontally
+                ) {
+                    Column(
+                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 16.dp).fillMaxWidth()
                     ) {
-                        RadioButton(
-                            selected = (text == selectedOption),
-                            onClick = null,
-                            enabled = true
-                        )
+                        OutlinedTextField(
+                            modifier = Modifier.fillMaxWidth().padding(8.dp).padding(bottom = 16.dp),
+                            value = state.title,
+                            onValueChange = { onAction(EditSplitAction.OnTitleChange(it)) },
+                            label = { Text(text = "Título") })
+                        OutlinedTextField(
+                            modifier = Modifier.fillMaxWidth().padding(8.dp).padding(bottom = 16.dp),
+                            value = "",
+                            onValueChange = { },
+                            label = { Text(text = "Data") })
                         Text(
-                            text = text,
-                            style = MaterialTheme.typography.bodyLarge,
-                            modifier = Modifier.padding(start = 16.dp)
+                            modifier = Modifier.padding(start = 16.dp),
+                            text = "Tipo de divisão",
+                            style = MaterialTheme.typography.headlineSmall
                         )
+                        options.forEach { text ->
+                            Row(
+                                Modifier
+                                    .fillMaxWidth()
+                                    .selectable(
+                                        selected = (text == selectedOption),
+                                        onClick = { onOptionSelected(text) },
+                                        role = Role.RadioButton
+                                    )
+                                    .padding(16.dp),
+                            ) {
+                                RadioButton(
+                                    selected = (text == selectedOption),
+                                    onClick = null,
+                                    enabled = true
+                                )
+                                Text(
+                                    text = text,
+                                    style = MaterialTheme.typography.bodyLarge,
+                                    modifier = Modifier.padding(start = 16.dp)
+                                )
+                            }
+                        }
+                    }
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceEvenly
+                    ) {
+                        Button(onClick = {}) {
+                            Text(text = "Salvar")
+                        }
                     }
                 }
             }
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceEvenly
-            ) {
-                Button(onClick = {}) {
-                    Text(text = "Salvar")
-                }
-            }
         }
-    }}
+    }
+}
