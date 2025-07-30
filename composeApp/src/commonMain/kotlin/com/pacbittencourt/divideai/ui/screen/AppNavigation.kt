@@ -4,6 +4,8 @@ import androidx.compose.runtime.Composable
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.rememberNavController
+import br.com.pacbittencourt.divideai.feature.editsplit.navigation.editSplitSection
+import br.com.pacbittencourt.divideai.feature.editsplit.navigation.navigateToEditSplit
 import com.pacbittencourt.divideai.feature.split.navigation.navigateToSplit
 import com.pacbittencourt.divideai.feature.split.navigation.splitSection
 import com.pacbittencourt.divideai.feature.splitlist.navigation.SplitListBaseRoute
@@ -16,7 +18,11 @@ fun AppNavigation() {
         navController = navController,
         startDestination = SplitListBaseRoute,
     ) {
-        splitListSection(navController::navigateToSplit)
+        splitListSection(
+            onNewSplitClick = { navController.navigateToEditSplit() },
+            onItemClick = { navController.navigateToSplit() }
+        )
+        editSplitSection()
         splitSection()
     }
 }

@@ -22,10 +22,10 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
 @Composable
-fun SplitItem(splitItemUi: SplitItemUi) {
+fun SplitItem(splitItemUi: SplitItemUi, onItemClick: () -> Unit) {
     OutlinedCard(
         modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp),
-        onClick = {},
+        onClick = { onItemClick() },
     ) {
         Row(modifier = Modifier.fillMaxWidth().height(IntrinsicSize.Min)) {
             Column(modifier = Modifier.padding(vertical = 16.dp, horizontal = 24.dp).weight(1f)) {

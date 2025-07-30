@@ -75,12 +75,12 @@ private val splitList =
     )
 
 @Composable
-fun SplitListScreen(onNewSplitClick: () -> Unit) {
-    Content(onNewSplitClick)
+fun SplitListScreen(onNewSplitClick: () -> Unit, onItemClick: () -> Unit) {
+    Content(onNewSplitClick, onItemClick)
 }
 
 @Composable
-internal fun Content(onNewSplitClick: () -> Unit = {}) {
+internal fun Content(onNewSplitClick: () -> Unit = {}, onItemClick: () -> Unit) {
     Scaffold {
         Column(
             modifier =
@@ -91,7 +91,7 @@ internal fun Content(onNewSplitClick: () -> Unit = {}) {
         ) {
             LazyColumn(modifier = Modifier.weight(1f).fillMaxWidth()) {
                 items(items = splitList) { split ->
-                    SplitItem(split)
+                    SplitItem(split, onItemClick)
                 }
             }
             Button(

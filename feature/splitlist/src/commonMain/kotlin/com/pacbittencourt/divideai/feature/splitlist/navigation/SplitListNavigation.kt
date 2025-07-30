@@ -12,10 +12,10 @@ data object SplitListRoute
 @Serializable
 data object SplitListBaseRoute
 
-fun NavGraphBuilder.splitListSection(onNewSplitClick: () -> Unit) {
+fun NavGraphBuilder.splitListSection(onNewSplitClick: () -> Unit, onItemClick: () -> Unit) {
     navigation<SplitListBaseRoute>(startDestination = SplitListRoute) {
         composable<SplitListRoute> {
-            SplitListScreen(onNewSplitClick)
+            SplitListScreen(onNewSplitClick, onItemClick)
         }
     }
 }

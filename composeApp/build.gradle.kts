@@ -38,6 +38,7 @@ kotlin {
         commonMain.dependencies {
             implementation(projects.core.ui)
 
+            implementation(projects.feature.editsplit)
             implementation(projects.feature.split)
             implementation(projects.feature.splitlist)
             implementation(compose.runtime)
