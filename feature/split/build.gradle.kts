@@ -31,6 +31,7 @@ kotlin {
 
     sourceSets {
         commonMain.dependencies {
+            implementation(projects.feature.editsplit)
             implementation(projects.feature.details)
             implementation(projects.feature.items)
             implementation(projects.feature.people)

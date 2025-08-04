@@ -34,6 +34,7 @@ kotlin {
             implementation(libs.androidx.activity.compose)
         }
         commonMain.dependencies {
+            implementation(compose.material3)
             implementation(libs.androidx.lifecycle.viewmodel)
         }
     }

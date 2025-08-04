@@ -15,10 +15,16 @@ data object EditSplitBaseRoute
 
 fun NavController.navigateToEditSplit() = navigate(route = EditSplitRoute)
 
-fun NavGraphBuilder.editSplitSection() {
+fun NavGraphBuilder.editSplitSection(
+    navigateUp: () -> Unit,
+    navigateToSplitDetails: (Int) -> Unit
+) {
     navigation<EditSplitBaseRoute>(startDestination = EditSplitRoute) {
         composable<EditSplitRoute> {
-            EditSplitScreen()
+            EditSplitScreen(
+                navigateUp = navigateUp,
+                navigateToSplitDetails = navigateToSplitDetails
+            )
         }
     }
 }

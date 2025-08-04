@@ -7,6 +7,7 @@ import androidx.navigation.compose.rememberNavController
 import br.com.pacbittencourt.divideai.feature.editsplit.navigation.editSplitSection
 import br.com.pacbittencourt.divideai.feature.editsplit.navigation.navigateToEditSplit
 import com.pacbittencourt.divideai.feature.split.navigation.navigateToSplit
+import com.pacbittencourt.divideai.feature.split.navigation.navigateToSplitPop
 import com.pacbittencourt.divideai.feature.split.navigation.splitSection
 import com.pacbittencourt.divideai.feature.splitlist.navigation.SplitListBaseRoute
 import com.pacbittencourt.divideai.feature.splitlist.navigation.splitListSection
@@ -22,7 +23,10 @@ fun AppNavigation() {
             onNewSplitClick = { navController.navigateToEditSplit() },
             onItemClick = { navController.navigateToSplit() }
         )
-        editSplitSection()
+        editSplitSection(
+            navigateUp = { navController.navigateUp() },
+            navigateToSplitDetails = { navController.navigateToSplitPop() }
+        )
         splitSection()
     }
 }

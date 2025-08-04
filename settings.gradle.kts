@@ -29,6 +29,7 @@ dependencyResolutionManagement {
 }
 
 include(":composeApp")
+include(":core:domain")
 include(":core:ui")
 include(":feature:editsplit")
 include(":feature:login")
