@@ -37,6 +37,7 @@ kotlin {
             implementation(libs.koin.compose.viewmodel.navigation)
 
             implementation(projects.core.domain)
+            implementation(projects.core.model)
             implementation(projects.core.ui)
             implementation(compose.material3)
             implementation(compose.components.resources)

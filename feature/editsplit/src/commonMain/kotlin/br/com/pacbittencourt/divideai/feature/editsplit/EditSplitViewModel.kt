@@ -2,7 +2,7 @@ package br.com.pacbittencourt.divideai.feature.editsplit
 
 import androidx.lifecycle.viewModelScope
 import br.com.pacbittencourt.divideai.core.domain.SaveSplitUseCase
-import br.com.pacbittencourt.divideai.core.domain.model.Split
+import com.pacbittencourt.divideai.core.model.Split
 import com.pacbittencourt.divideai.core.ui.BaseViewModel
 import kotlinx.coroutines.launch
 

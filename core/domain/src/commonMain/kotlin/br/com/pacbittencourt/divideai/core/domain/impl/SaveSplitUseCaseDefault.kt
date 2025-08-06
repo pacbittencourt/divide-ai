@@ -1,11 +1,15 @@
 package br.com.pacbittencourt.divideai.core.domain.impl
 
 import br.com.pacbittencourt.divideai.core.domain.SaveSplitUseCase
-import br.com.pacbittencourt.divideai.core.domain.model.Split
+import com.pacbittencourt.divideai.core.data.repository.SplitRepository
+import com.pacbittencourt.divideai.core.model.Split
 import kotlinx.coroutines.delay
 
-internal class SaveSplitUseCaseDefault : SaveSplitUseCase {
+internal class SaveSplitUseCaseDefault(
+    private val splitRepository: SplitRepository
+) : SaveSplitUseCase {
     override suspend fun invoke(split: Split): Int {
+        splitRepository.createSplit(split)
         delay(1000L)
         return 1
     }
