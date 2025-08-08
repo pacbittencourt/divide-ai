@@ -14,9 +14,11 @@ import kotlinx.coroutines.withContext
 class SplitRepositoryDefault(
     private val ioDispatcher: CoroutineDispatcher = Dispatchers.IO
 ) : SplitRepository {
-    override suspend fun createSplit(split: Split) {
-        withContext(ioDispatcher) {
-            FakeDatabase.splits.add(SplitEntity(id = 1, title = split.title))
+    override suspend fun createSplit(split: Split): Int {
+        return withContext(ioDispatcher) {
+            val id = FakeDatabase.splits.size + 1
+            FakeDatabase.splits.add(SplitEntity(id = id, title = split.title))
+            return@withContext id
         }
     }
 

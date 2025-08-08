@@ -4,7 +4,7 @@ import com.pacbittencourt.divideai.core.model.Split
 import kotlinx.coroutines.flow.Flow
 
 interface SplitRepository {
-    suspend fun createSplit(split: Split)
+    suspend fun createSplit(split: Split): Int
 
     fun getSplits(): Flow<List<Split>>
 }
