@@ -8,8 +8,8 @@ import androidx.compose.material.icons.outlined.Receipt
 import androidx.compose.material.icons.rounded.People
 import androidx.compose.material.icons.rounded.Receipt
 import androidx.compose.ui.graphics.vector.ImageVector
-import br.com.pacbittencourt.divideai.feature.items.navigation.ItemsBaseRoute
-import br.com.pacbittencourt.divideai.feature.items.navigation.ItemsRoute
+import com.pacbittencourt.divideai.feature.items.navigation.ItemsBaseRoute
+import com.pacbittencourt.divideai.feature.items.navigation.ItemsRoute
 import com.pacbittencourt.divideai.feature.details.navigation.DetailsBaseRoute
 import com.pacbittencourt.divideai.feature.details.navigation.DetailsRoute
 import com.pacbittencourt.divideai.feature.people.navigation.PeopleBaseRoute

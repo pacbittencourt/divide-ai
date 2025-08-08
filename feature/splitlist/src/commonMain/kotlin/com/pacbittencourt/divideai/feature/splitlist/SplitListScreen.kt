@@ -15,12 +15,15 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.ShapeDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import divideai.feature.splitlist.generated.resources.Res
 import divideai.feature.splitlist.generated.resources.bt_new_split
 import org.jetbrains.compose.resources.stringResource
+import org.koin.compose.viewmodel.koinViewModel
 
 private val splitList =
     listOf(
@@ -75,12 +78,21 @@ private val splitList =
     )
 
 @Composable
-fun SplitListScreen(onNewSplitClick: () -> Unit, onItemClick: () -> Unit) {
-    Content(onNewSplitClick, onItemClick)
+fun SplitListScreen(
+    onNewSplitClick: () -> Unit,
+    onItemClick: () -> Unit,
+    viewModel: SplitListViewModel = koinViewModel()
+) {
+    val state by viewModel.state.collectAsStateWithLifecycle()
+    Content(onNewSplitClick, onItemClick, state)
 }
 
 @Composable
-internal fun Content(onNewSplitClick: () -> Unit = {}, onItemClick: () -> Unit) {
+internal fun Content(
+    onNewSplitClick: () -> Unit = {},
+    onItemClick: () -> Unit,
+    state: SplitListUiState
+) {
     Scaffold {
         Column(
             modifier =
@@ -90,7 +102,7 @@ internal fun Content(onNewSplitClick: () -> Unit = {}, onItemClick: () -> Unit) 
                     .padding(horizontal = 16.dp, vertical = 8.dp),
         ) {
             LazyColumn(modifier = Modifier.weight(1f).fillMaxWidth()) {
-                items(items = splitList) { split ->
+                items(items = state.itemList) { split ->
                     SplitItem(split, onItemClick)
                 }
             }

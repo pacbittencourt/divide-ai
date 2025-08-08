@@ -18,8 +18,8 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navOptions
-import br.com.pacbittencourt.divideai.feature.items.navigation.itemsSection
-import br.com.pacbittencourt.divideai.feature.items.navigation.navigateToItems
+import com.pacbittencourt.divideai.feature.items.navigation.itemsSection
+import com.pacbittencourt.divideai.feature.items.navigation.navigateToItems
 import com.pacbittencourt.divideai.feature.details.navigation.DetailsBaseRoute
 import com.pacbittencourt.divideai.feature.details.navigation.detailsSection
 import com.pacbittencourt.divideai.feature.details.navigation.navigateToDetails

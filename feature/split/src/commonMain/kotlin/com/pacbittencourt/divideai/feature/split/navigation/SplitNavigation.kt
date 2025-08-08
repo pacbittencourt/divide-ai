@@ -4,7 +4,7 @@ import androidx.navigation.NavController
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.navigation
-import br.com.pacbittencourt.divideai.feature.editsplit.navigation.EditSplitRoute
+import com.pacbittencourt.divideai.feature.editsplit.navigation.EditSplitRoute
 import com.pacbittencourt.divideai.feature.split.SplitScreen
 import kotlinx.serialization.Serializable
 
