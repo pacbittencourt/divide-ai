@@ -44,6 +44,7 @@ kotlin {
             implementation(projects.core.ui)
 
             implementation(projects.feature.editsplit)
+            implementation(projects.feature.items)
             implementation(projects.feature.split)
             implementation(projects.feature.splitlist)
             implementation(compose.runtime)
