@@ -101,7 +101,7 @@ private fun Content(item: ItemSplit, itemList: List<ItemSplit>, onAction: (Items
 }
 
 @Composable
-fun ItemView(item: ItemSplit, deleteAction: () -> Unit) {
+private fun ItemView(item: ItemSplit, deleteAction: () -> Unit) {
     ElevatedCard(modifier = Modifier.fillMaxWidth().padding(vertical = 8.dp)) {
         Row(
             modifier = Modifier.fillMaxWidth().padding(8.dp),

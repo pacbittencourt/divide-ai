@@ -19,7 +19,7 @@ fun NavController.navigateToPeople(navOptions: NavOptions) = navigate(route = Pe
 fun NavGraphBuilder.peopleSection() {
     navigation<PeopleBaseRoute>(startDestination = PeopleRoute) {
         composable<PeopleRoute> {
-            PeopleScreen({})
+            PeopleScreen()
         }
     }
 }

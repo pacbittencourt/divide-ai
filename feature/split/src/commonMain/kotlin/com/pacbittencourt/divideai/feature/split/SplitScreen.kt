@@ -1,5 +1,6 @@
 package com.pacbittencourt.divideai.feature.split
 
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Icon
 import androidx.compose.material3.NavigationBar
@@ -18,11 +19,11 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navOptions
-import com.pacbittencourt.divideai.feature.items.navigation.itemsSection
-import com.pacbittencourt.divideai.feature.items.navigation.navigateToItems
 import com.pacbittencourt.divideai.feature.details.navigation.DetailsBaseRoute
 import com.pacbittencourt.divideai.feature.details.navigation.detailsSection
 import com.pacbittencourt.divideai.feature.details.navigation.navigateToDetails
+import com.pacbittencourt.divideai.feature.items.navigation.itemsSection
+import com.pacbittencourt.divideai.feature.items.navigation.navigateToItems
 import com.pacbittencourt.divideai.feature.people.navigation.navigateToPeople
 import com.pacbittencourt.divideai.feature.people.navigation.peopleSection
 import com.pacbittencourt.divideai.feature.split.navigation.SplitDestination
@@ -40,6 +41,7 @@ internal fun Content() {
     val navBackStackEntry by navController.currentBackStackEntryAsState()
     val currentDestination = navBackStackEntry?.destination
     Scaffold(
+        modifier = Modifier.imePadding(),
         bottomBar = {
             NavigationBar {
                 SplitDestination.entries.forEach {
