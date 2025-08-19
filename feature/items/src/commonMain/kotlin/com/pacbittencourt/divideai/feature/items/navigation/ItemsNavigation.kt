@@ -16,10 +16,10 @@ data object ItemsBaseRoute
 
 fun NavController.navigateToItems(navOptions: NavOptions) = navigate(route = ItemsRoute, navOptions)
 
-fun NavGraphBuilder.itemsSection() {
+fun NavGraphBuilder.itemsSection(splitId: Int) {
     navigation<ItemsBaseRoute>(startDestination = ItemsRoute) {
         composable<ItemsRoute> {
-            ItemsScreen()
+            ItemsScreen(splitId)
         }
     }
 }

@@ -31,10 +31,12 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.pacbittencourt.divideai.core.model.Person
 import org.koin.compose.viewmodel.koinViewModel
+import org.koin.core.parameter.parametersOf
 
 @Composable
 fun PeopleScreen(
-    viewModel: PeopleViewModel = koinViewModel()
+    splitId: Int,
+    viewModel: PeopleViewModel = koinViewModel(parameters = { parametersOf(splitId) })
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     Content(state) { viewModel.setAction(it) }

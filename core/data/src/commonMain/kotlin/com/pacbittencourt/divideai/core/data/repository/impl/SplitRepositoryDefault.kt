@@ -16,13 +16,18 @@ class SplitRepositoryDefault(
 ) : SplitRepository {
     override suspend fun createSplit(split: Split): Int {
         return withContext(ioDispatcher) {
-            val id = FakeDatabase.splits.size + 1
+            val id = FakeDatabase.splits.size
             FakeDatabase.splits.add(SplitEntity(id = id, title = split.title))
             return@withContext id
         }
     }
 
     override fun getSplits(): Flow<List<Split>> {
-        return flowOf(FakeDatabase.splits.map { entity -> Split(title = entity.title) })
+        return flowOf(FakeDatabase.splits.map { entity ->
+            Split(
+                id = entity.id,
+                title = entity.title
+            )
+        })
     }
 }

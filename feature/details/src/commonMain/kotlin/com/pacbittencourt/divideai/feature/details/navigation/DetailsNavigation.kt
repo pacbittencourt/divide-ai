@@ -16,7 +16,7 @@ data object DetailsBaseRoute
 
 fun NavController.navigateToDetails(navOptions: NavOptions) = navigate(route = DetailsRoute, navOptions)
 
-fun NavGraphBuilder.detailsSection() {
+fun NavGraphBuilder.detailsSection(splitId: Int) {
     navigation<DetailsBaseRoute>(startDestination = DetailsRoute) {
         composable<DetailsRoute> {
             DetailsScreen()

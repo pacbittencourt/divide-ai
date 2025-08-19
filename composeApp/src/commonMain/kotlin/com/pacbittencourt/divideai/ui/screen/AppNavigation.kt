@@ -21,11 +21,11 @@ fun AppNavigation() {
     ) {
         splitListSection(
             onNewSplitClick = { navController.navigateToEditSplit() },
-            onItemClick = { navController.navigateToSplit() }
+            onItemClick = { navController.navigateToSplit(splitId = it) }
         )
         editSplitSection(
             navigateUp = { navController.navigateUp() },
-            navigateToSplitDetails = { navController.navigateToSplitPop() }
+            navigateToSplitDetails = { navController.navigateToSplitPop(splitId = it) }
         )
         splitSection()
     }

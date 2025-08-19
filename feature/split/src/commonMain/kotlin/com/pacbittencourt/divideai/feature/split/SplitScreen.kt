@@ -31,12 +31,12 @@ import org.jetbrains.compose.resources.stringResource
 import kotlin.reflect.KClass
 
 @Composable
-fun SplitScreen() {
-    Content()
+fun SplitScreen(splitId: Int) {
+    Content(splitId)
 }
 
 @Composable
-internal fun Content() {
+internal fun Content(splitId: Int) {
     val navController = rememberNavController()
     val navBackStackEntry by navController.currentBackStackEntryAsState()
     val currentDestination = navBackStackEntry?.destination
@@ -66,9 +66,9 @@ internal fun Content() {
             navController = navController,
             startDestination = DetailsBaseRoute,
         ) {
-            detailsSection()
-            peopleSection()
-            itemsSection()
+            detailsSection(splitId)
+            peopleSection(splitId)
+            itemsSection(splitId)
         }
     }
 }

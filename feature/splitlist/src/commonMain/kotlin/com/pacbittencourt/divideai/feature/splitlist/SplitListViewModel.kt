@@ -17,7 +17,7 @@ class SplitListViewModel(
             setState {
                 copy(
                     isLoading = false,
-                    itemList = splits.map { split -> SplitItemUi(name = split.title) })
+                    itemList = splits.map { split -> SplitItemUi(id = split.id, name = split.title) })
             }
         }.launchIn(viewModelScope)
     }

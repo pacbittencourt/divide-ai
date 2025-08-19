@@ -29,20 +29,22 @@ import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.pacbittencourt.divideai.core.model.ItemSplit
+import com.pacbittencourt.divideai.core.model.Item
 import com.pacbittencourt.divideai.core.util.formatToCurrency
 import org.koin.compose.viewmodel.koinViewModel
+import org.koin.core.parameter.parametersOf
 
 @Composable
 fun ItemsScreen(
-    viewModel: ItemsViewModel = koinViewModel()
+    splitId: Int = 0,
+    viewModel: ItemsViewModel = koinViewModel(parameters = { parametersOf(splitId) })
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     Content(viewModel.item, state.items, onAction = { viewModel.setAction(it) })
 }
 
 @Composable
-private fun Content(item: ItemSplit, itemList: List<ItemSplit>, onAction: (ItemsAction) -> Unit) {
+private fun Content(item: Item, itemList: List<Item>, onAction: (ItemsAction) -> Unit) {
     Scaffold {
         Column(
             modifier = Modifier.fillMaxSize(),
@@ -53,7 +55,7 @@ private fun Content(item: ItemSplit, itemList: List<ItemSplit>, onAction: (Items
                     .padding(horizontal = 16.dp, vertical = 8.dp)
             ) {
                 itemsIndexed(itemList) { index, item ->
-                    ItemView(item, { onAction(ItemsAction.OnDeleteItem(index)) })
+                    ItemView(item) { onAction(ItemsAction.OnDeleteItem(index)) }
                 }
             }
             Column(modifier = Modifier.fillMaxWidth()) {
@@ -101,7 +103,7 @@ private fun Content(item: ItemSplit, itemList: List<ItemSplit>, onAction: (Items
 }
 
 @Composable
-private fun ItemView(item: ItemSplit, deleteAction: () -> Unit) {
+private fun ItemView(item: Item, deleteAction: () -> Unit) {
     ElevatedCard(modifier = Modifier.fillMaxWidth().padding(vertical = 8.dp)) {
         Row(
             modifier = Modifier.fillMaxWidth().padding(8.dp),

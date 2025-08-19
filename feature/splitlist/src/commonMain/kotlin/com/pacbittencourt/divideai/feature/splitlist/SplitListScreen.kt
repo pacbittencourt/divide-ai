@@ -28,7 +28,7 @@ import org.koin.compose.viewmodel.koinViewModel
 @Composable
 fun SplitListScreen(
     onNewSplitClick: () -> Unit,
-    onItemClick: () -> Unit,
+    onItemClick: (Int) -> Unit,
     viewModel: SplitListViewModel = koinViewModel()
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
@@ -38,7 +38,7 @@ fun SplitListScreen(
 @Composable
 internal fun Content(
     onNewSplitClick: () -> Unit = {},
-    onItemClick: () -> Unit,
+    onItemClick: (Int) -> Unit,
     state: SplitListUiState
 ) {
     Scaffold {

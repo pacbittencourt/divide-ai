@@ -1,6 +1,6 @@
 package com.pacbittencourt.divideai.core.model
 
-data class ItemSplit(
+data class Item(
     val name: String = "",
     val price: Int = 0,
     val priceStr: String = ""

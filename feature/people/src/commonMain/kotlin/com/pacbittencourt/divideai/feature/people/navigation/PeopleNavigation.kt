@@ -16,10 +16,10 @@ data object PeopleBaseRoute
 
 fun NavController.navigateToPeople(navOptions: NavOptions) = navigate(route = PeopleRoute, navOptions)
 
-fun NavGraphBuilder.peopleSection() {
+fun NavGraphBuilder.peopleSection(splitId: Int) {
     navigation<PeopleBaseRoute>(startDestination = PeopleRoute) {
         composable<PeopleRoute> {
-            PeopleScreen()
+            PeopleScreen(splitId)
         }
     }
 }

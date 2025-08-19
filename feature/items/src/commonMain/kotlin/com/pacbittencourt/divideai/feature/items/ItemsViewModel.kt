@@ -3,13 +3,26 @@ package com.pacbittencourt.divideai.feature.items
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
-import com.pacbittencourt.divideai.core.model.ItemSplit
+import androidx.lifecycle.viewModelScope
+import com.pacbittencourt.divideai.core.domain.GetItemsUseCase
+import com.pacbittencourt.divideai.core.model.Item
 import com.pacbittencourt.divideai.core.ui.BaseViewModel
+import kotlinx.coroutines.flow.launchIn
+import kotlinx.coroutines.flow.onEach
 
-class ItemsViewModel : BaseViewModel<ItemsAction, ItemsState, ItemsEffect>() {
+class ItemsViewModel(
+    private val splitId: Int,
+    private val getItemsUseCase: GetItemsUseCase
+) : BaseViewModel<ItemsAction, ItemsState, ItemsEffect>() {
 
-    var item by mutableStateOf(ItemSplit())
+    var item by mutableStateOf(Item())
         private set
+
+    override fun observeData() {
+        getItemsUseCase(splitId = splitId).onEach { items ->
+            setState { copy(isLoading = false, items = items) }
+        }.launchIn(viewModelScope)
+    }
 
     override fun createInitialState(): ItemsState = ItemsState()
 
@@ -48,7 +61,7 @@ class ItemsViewModel : BaseViewModel<ItemsAction, ItemsState, ItemsEffect>() {
                 items.add(item)
                 copy(items = items)
             }
-            item = ItemSplit()
+            item = Item()
         }
     }
 
